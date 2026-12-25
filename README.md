@@ -5,7 +5,7 @@ Hulpje voor Horse Nation: welke Falabella's kruis je voor de kleur die je wilt?
 - **Zoek partner**: plak de code of de hele paardpagina, kies je wens en zie welke partner past.
 - **Twee paarden**: alle mogelijke veulens van een merrie en een hengst, met hun kans.
 - **Paarden**: je eigen bewaarde paarden en een lijst met 22 paarden van 25 december 2026.
-- **Uitleg**: de zeven genen in het kort.
+- **Uitleg**: wat elke code betekent, welke combinatie wat geeft en wat je kruist voor welke kleur.
 
 ## Op GitHub zetten
 
@@ -15,4 +15,4 @@ Hulpje voor Horse Nation: welke Falabella's kruis je voor de kleur die je wilt?
 
 De regels komen van de Genetica-uitleg van Horse Nation. Gemaakt door een speler, niet door Horse Nation.
 
-Versie 2026-12-25b
+Versie 2026-12-25c
