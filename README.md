@@ -13,6 +13,8 @@ Hulpje voor Horse Nation: welke Falabella's kruis je voor de kleur die je wilt?
 2. Upload `index.html` en `README.md`.
 3. Ga naar Settings, dan Pages. Kies branch `main` en tik op Save.
 
-De regels komen van de Genetica-uitleg van Horse Nation. Gemaakt door een speler, niet door Horse Nation.
+## Disclaimer
 
-Versie 2026-12-25c
+Deze app is gemaakt door een speler. De makers van Horse Nation hebben er niets mee te maken en zijn er niet verantwoordelijk voor. De kansen zijn berekend met de openbare Genetica-uitleg van het spel. Er kunnen fouten in zitten en het spel kan veranderen.
+
+Versie 2026-12-25d

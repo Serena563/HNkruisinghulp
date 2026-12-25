@@ -44,6 +44,7 @@ th,td{border:1px solid var(--rand);padding:8px 6px;text-align:left;vertical-alig
 .cel .staal{width:28px;height:28px;display:block;margin-bottom:4px}
 details.kaart{padding:2px 14px}details.kaart[open]{padding-bottom:8px}details.kaart summary{padding:8px 0}details.kaart summary .rij{display:inline-flex;vertical-align:middle;margin-left:4px}details.kaart summary .staal{width:30px;height:30px}
 .recept{display:flex;gap:12px;align-items:center;border-top:1px solid var(--rand);padding:10px 0}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rand);font-size:14px;color:var(--zacht)}footer p{margin:6px 0 0}
 </style></head><body>
 <header><div><h1>Kruisingshulp</h1><button type="button" id="thema" class="knop">Nacht</button></div></header>
 <nav aria-label="Pagina's"><div><button type="button" id="k-zoek">Zoek partner</button><button type="button" id="k-samen">Twee paarden</button><button type="button" id="k-paarden">Paarden</button><button type="button" id="k-uitleg">Uitleg</button></div></nav>
@@ -59,10 +60,11 @@ details.kaart{padding:2px 14px}details.kaart[open]{padding-bottom:8px}details.ka
 <section id="t-uitleg" hidden>
 <h2>Zo werkt het</h2><p>Een paard heeft van elk gen twee kaartjes. Een veulen krijgt er van elke ouder één. Daardoor kun je de kans op een kleur uitrekenen. Het blijft een kans: elk nieuw veulen begint opnieuw.</p>
 <h2>Geen gentest?</h2><p>Plak de paardpagina toch. De app vult in wat de vachtkleur verraadt en laat bij de rest een kans van laag tot hoog zien.</p>
-<h2>Goed om te weten</h2><p>De regels komen van de Genetica-uitleg van Horse Nation en gelden voor de Falabella. Deze app is gemaakt door een speler en niet door Horse Nation. De app kijkt alleen naar kleur, niet naar inteelt of SDG.</p><p>Je paarden worden alleen op dit apparaat bewaard.</p><h2>Wat betekent elke code?</h2><p>Twee dezelfde kaartjes, zoals LP/LP: het paard geeft dat kaartje altijd door. Twee verschillende, zoals LP/lp: elk kaartje heeft 50% kans.</p><div id="u-codes"></div>
+<h2>Goed om te weten</h2><p>De regels komen van de Genetica-uitleg van Horse Nation en gelden voor de Falabella. De app kijkt alleen naar kleur, niet naar inteelt of SDG.</p><p>Je paarden worden alleen op dit apparaat bewaard.</p><h2>Wat betekent elke code?</h2><p>Twee dezelfde kaartjes, zoals LP/LP: het paard geeft dat kaartje altijd door. Twee verschillende, zoals LP/lp: elk kaartje heeft 50% kans.</p><div id="u-codes"></div>
 <h2>Welke combinatie geeft wat?</h2><div id="u-combi"></div>
 <h2>Wat kruis je voor welk veulen?</h2><p>Tik op je wens. Bovenaan staat de combinatie met de hoogste kans. Het maakt niet uit welke van de twee de merrie is.</p><div id="u-recept"></div>
-<p class="klein">Bij kleur gaat de kans alleen over de kleur, bij patroon alleen over het patroon. Wil je allebei tegelijk? Gebruik dan Zoek partner.</p><p class="klein">Versie 2026-12-25c</p></section>
+<p class="klein">Bij kleur gaat de kans alleen over de kleur, bij patroon alleen over het patroon. Wil je allebei tegelijk? Gebruik dan Zoek partner.</p><p class="klein">Versie 2026-12-25d</p></section>
+<footer><strong>Disclaimer</strong><p>Deze app is gemaakt door een speler. De makers van Horse Nation hebben er niets mee te maken en zijn er niet verantwoordelijk voor. Heb je een vraag of klopt er iets niet? Stel die dan niet aan de helpdesk van Horse Nation, maar aan de speler die de app deelt.</p><p>De kansen zijn berekend met de openbare Genetica-uitleg van het spel. Er kunnen fouten in zitten en het spel kan veranderen.</p></footer>
 </main><script>
 var AL={E:['E','e'],A:['A','a'],Cr:['Cr','n'],D:['D','d'],TO:['TO','to'],LP:['LP','lp'],P:['PATN1','patn1']};
 var NAAM={E:'Extension',A:'Agouti',Cr:'Cream',D:'Wildkleur',TO:'Tobiano',LP:'Appaloosa',P:'PATN1'};
