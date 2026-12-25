@@ -63,7 +63,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rand);font-si
 <h2>Goed om te weten</h2><p>De regels komen van de Genetica-uitleg van Horse Nation en gelden voor de Falabella. De app kijkt alleen naar kleur, niet naar inteelt of SDG.</p><p>Je paarden worden alleen op dit apparaat bewaard.</p><h2>Wat betekent elke code?</h2><p>Twee dezelfde kaartjes, zoals LP/LP: het paard geeft dat kaartje altijd door. Twee verschillende, zoals LP/lp: elk kaartje heeft 50% kans.</p><div id="u-codes"></div>
 <h2>Welke combinatie geeft wat?</h2><div id="u-combi"></div>
 <h2>Wat kruis je voor welk veulen?</h2><p>Tik op je wens. Bovenaan staat de combinatie met de hoogste kans. Het maakt niet uit welke van de twee de merrie is.</p><div id="u-recept"></div>
-<p class="klein">Bij kleur gaat de kans alleen over de kleur, bij patroon alleen over het patroon. Wil je allebei tegelijk? Gebruik dan Zoek partner.</p><p class="klein">Versie 2026-12-25d</p></section>
+<p class="klein">Bij kleur gaat de kans alleen over de kleur, bij patroon alleen over het patroon. Wil je allebei tegelijk? Gebruik dan Zoek partner.</p><p class="klein">Versie 2026-12-25e</p></section>
 <footer><strong>Disclaimer</strong><p>Deze app is gemaakt door een speler. De makers van Horse Nation hebben er niets mee te maken en zijn er niet verantwoordelijk voor. Heb je een vraag of klopt er iets niet? Stel die dan niet aan de helpdesk van Horse Nation, maar aan de speler die de app deelt.</p><p>De kansen zijn berekend met de openbare Genetica-uitleg van het spel. Er kunnen fouten in zitten en het spel kan veranderen.</p></footer>
 </main><script>
 var AL={E:['E','e'],A:['A','a'],Cr:['Cr','n'],D:['D','d'],TO:['TO','to'],LP:['LP','lp'],P:['PATN1','patn1']};
@@ -91,7 +91,7 @@ function kans(g1,g2,wens){
 function past(gen,vak){return Object.keys(vak).every(function(g){return gen[g].every(function(n){return vak[g].indexOf(n)>=0})})}
 function hoofd(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 function naam(k,d,p){return hoofd((d?'wildkleur ':'')+k+(p?' '+p:''))}
-function onzeker(k,d,p){return p==='pintaloosa'||p==='sneeuwdeken'||p==='fewspot'||k==='perlino'||k==='smoky cream'||(d&&['bruin','zwart','vos'].indexOf(k)<0)}
+function onzeker(k,d,p){return p==='pintaloosa'||p==='sneeuwdeken'||p==='fewspot'||k==='perlino'||k==='smoky cream'||(d&&['bruin','zwart','vos','palomino'].indexOf(k)<0)}
 function uiterlijk(gen){
  var k=Object.keys(KLEUR).filter(function(x){return past(gen,KLEUR[x])})[0];
  var p=Object.keys(PATROON).filter(function(x){return past(gen,PATROON[x])})[0];
@@ -154,7 +154,8 @@ var TOP=[
 ['Aphrodite','merrie','E/e a/a D/d PATN1/PATN1'],['Toytastic Galaxy','merrie','E/e a/a D/D LP/lp'],['Kleine kruimel','merrie','E/E a/a'],['Pippin','merrie','E/E A/A'],['Mini Blue Ivory','merrie','e/e A/a Cr/Cr'],
 ['Black Jack','hengst','E/e a/a'],['Curses and Oaths','hengst','E/e A/a TO/to'],['Little Legend','hengst','E/e A/a Cr/n PATN1/patn1'],['Little Cutie Pie','hengst','E/E a/a LP/lp PATN1/patn1'],
 ['Brownie','hengst','E/e A/a'],['Fanity','hengst','E/E a/a'],['Baby Jesus','hengst','e/e A/a PATN1/PATN1'],['Guus','hengst','E/e A/a D/d TO/to'],
-['Little Legacy','merrie','e/e A/A PATN1/patn1'],['Little Luck','merrie','E/E a/a Cr/n LP/lp PATN1/patn1'],['Noëlle','merrie','e/e A/A Cr/n'],['Daughter of Chaos','merrie','E/E a/a TO/to PATN1/patn1'],['Toytastic Red Velvet','merrie','e/e A/a D/d']
+['Little Legacy','merrie','e/e A/A PATN1/patn1'],['Little Luck','merrie','E/E a/a Cr/n LP/lp PATN1/patn1'],['Noëlle','merrie','e/e A/A Cr/n'],['Daughter of Chaos','merrie','E/E a/a TO/to PATN1/patn1'],['Toytastic Red Velvet','merrie','e/e A/a D/d'],
+['Veulen v stal DBB','merrie','e/e A/A Cr/n D/d',1]
 ].map(function(t,i){return{id:'top'+i,naam:t[0],geslacht:t[1],gen:lees(t[2]).gen,veulen:!!t[3],top:true}});
 var CODES=[
 ['E',['Basis bruin of zwart. Geeft altijd E door, dus nooit een vos als veulen.','Basis bruin of zwart. Draagt vos verborgen.','Basis vos.']],
