@@ -45,6 +45,7 @@ th,td{border:1px solid var(--rand);padding:8px 6px;text-align:left;vertical-alig
 details.kaart{padding:2px 14px}details.kaart[open]{padding-bottom:8px}details.kaart summary{padding:8px 0}details.kaart summary .rij{display:inline-flex;vertical-align:middle;margin-left:4px}details.kaart summary .staal{width:30px;height:30px}
 .recept{display:flex;gap:12px;align-items:center;border-top:1px solid var(--rand);padding:10px 0}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rand);font-size:14px;color:var(--zacht)}footer p{margin:6px 0 0}
+.code2{margin-top:8px}
 </style></head><body>
 <header><div><h1>Kruisingshulp</h1><button type="button" id="thema" class="knop">Nacht</button></div></header>
 <nav aria-label="Pagina's"><div><button type="button" id="k-zoek">Zoek partner</button><button type="button" id="k-samen">Twee paarden</button><button type="button" id="k-paarden">Paarden</button><button type="button" id="k-uitleg">Uitleg</button></div></nav>
@@ -54,16 +55,20 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rand);font-si
 <div><label for="w-pat">Patroon</label><select id="w-pat"><option value="stip">Alles met appaloosa (LP)</option><option value="panterbont">Panterbont</option><option value="schabrakbont met stippen">Schabrakbont met stippen</option><option value="sneeuwdeken">Sneeuwdeken</option><option value="fewspot">Fewspot</option><option value="bont">Bont (tobiano)</option><option value="pint">Pintaloosa, maakt niet uit welke</option><option value="pintaloosa (schabrakbont met stippen)">Pintaloosa (schabrakbont met stippen)</option><option value="pintaloosa (panterbont)">Pintaloosa (panterbont)</option><option value="pintaloosa (sneeuwdeken)">Pintaloosa (sneeuwdeken)</option><option value="pintaloosa (fewspot)">Pintaloosa (fewspot)</option><option value="">Geen patroon</option><option value="x">Maakt niet uit</option></select></div>
 <div><label for="w-kleur">Kleur</label><select id="w-kleur"><option value="x">Maakt niet uit</option><option value="bruin">Bruin</option><option value="zwart">Zwart</option><option value="vos">Vos</option><option value="valk">Valk</option><option value="palomino">Palomino</option><option value="perlino">Perlino</option><option value="cremello">Cremello</option><option value="smoky cream">Smoky cream</option></select></div>
 <div><label for="w-dun">Wildkleur</label><select id="w-dun"><option value="x">Maakt niet uit</option><option value="j">Ja</option><option value="n">Nee</option></select></div></div>
-<div id="uit"></div></section>
+<div id="uit"></div>
+<div id="filter" hidden><div class="kolom"><div><label for="f-max">Maximum dekgeld (Ħ)</label><input id="f-max" type="text" inputmode="numeric" placeholder="Geen maximum" maxlength="12"></div><div><label for="f-sort">Sorteer op</label><select id="f-sort"><option value="kans">Hoogste kans</option><option value="prijs">Laagste dekgeld</option></select></div></div></div>
+<div id="uit-lijst"></div><div id="uit-ideaal"></div></section>
 <section id="t-samen" hidden><div class="kolom"><div id="p-merrie"></div><div id="p-hengst"></div></div><div id="uit2"></div></section>
-<section id="t-paarden" hidden><label class="vink"><input type="checkbox" id="top">Paardenlijst meenemen bij het zoeken</label><div id="lijst"></div></section>
+<section id="t-paarden" hidden><h2>Hengsten ter dekking</h2>
+<label for="dek-plak">Plak de hele pagina Merrie dekken</label><textarea id="dek-plak" rows="3" placeholder="Kopieer in Horse Nation de hele pagina en plak hem hier" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea><p id="dek-meld" class="meld" aria-live="polite"></p><div id="dek-lijst"></div>
+<h2>Mijn paarden</h2><div id="lijst"></div></section>
 <section id="t-uitleg" hidden>
 <h2>Zo werkt het</h2><p>Een paard heeft van elk gen twee kaartjes. Een veulen krijgt er van elke ouder één. Daardoor kun je de kans op een kleur uitrekenen. Het blijft een kans: elk nieuw veulen begint opnieuw.</p>
-<h2>Geen gentest?</h2><p>Plak de paardpagina toch. De app vult in wat de vachtkleur verraadt en laat bij de rest een kans van laag tot hoog zien.</p>
-<h2>Goed om te weten</h2><p>De regels komen van de Genetica-uitleg van Horse Nation en gelden voor de Falabella. De app kijkt alleen naar kleur, niet naar inteelt of SDG.</p><p>Je paarden worden alleen op dit apparaat bewaard.</p><h2>Wat betekent elke code?</h2><p>Twee dezelfde kaartjes, zoals LP/LP: het paard geeft dat kaartje altijd door. Twee verschillende, zoals LP/lp: elk kaartje heeft 50% kans.</p><div id="u-codes"></div>
+<h2>Hengsten van andere spelers</h2><p>Open in Horse Nation Merrie dekken en scroll naar beneden tot alle hengsten geladen zijn. Kopieer de hele pagina en plak die bij Paarden. Zoek partner laat dan zien welke hengsten passen, met kans en dekgeld. Plak af en toe opnieuw, want de lijst werkt zichzelf niet bij.</p><h2>Geen gentest?</h2><p>Plak de paardpagina toch. De app vult in wat de vachtkleur verraadt en laat bij de rest een kans van laag tot hoog zien.</p>
+<h2>Goed om te weten</h2><p>De regels komen van de Genetica-uitleg van Horse Nation en gelden voor de Falabella. De app kijkt alleen naar kleur, niet naar inteelt of SDG.</p><p>Je paarden en de geplakte hengsten worden alleen op dit apparaat bewaard.</p><h2>Wat betekent elke code?</h2><p>Twee dezelfde kaartjes, zoals LP/LP: het paard geeft dat kaartje altijd door. Twee verschillende, zoals LP/lp: elk kaartje heeft 50% kans.</p><div id="u-codes"></div>
 <h2>Welke combinatie geeft wat?</h2><div id="u-combi"></div>
 <h2>Wat kruis je voor welk veulen?</h2><p>Tik op je wens. Bovenaan staat de combinatie met de hoogste kans. Het maakt niet uit welke van de twee de merrie is.</p><div id="u-recept"></div>
-<p class="klein">Bij kleur gaat de kans alleen over de kleur, bij patroon alleen over het patroon. Wil je allebei tegelijk? Gebruik dan Zoek partner.</p><p class="klein">Versie 2026-12-26a</p></section>
+<p class="klein">Bij kleur gaat de kans alleen over de kleur, bij patroon alleen over het patroon. Wil je allebei tegelijk? Gebruik dan Zoek partner.</p><p class="klein">Versie 2026-12-27a</p></section>
 <footer><strong>Disclaimer</strong><p>Deze app is gemaakt door een speler. De makers van Horse Nation hebben er niets mee te maken en zijn er niet verantwoordelijk voor. Heb je een vraag of klopt er iets niet? Stel die dan niet aan de helpdesk van Horse Nation, maar aan de speler die de app deelt.</p><p>De kansen zijn berekend met de openbare Genetica-uitleg van het spel. Er kunnen fouten in zitten en het spel kan veranderen.</p></footer>
 </main><script>
 var AL={E:['E','e'],A:['A','a'],Cr:['Cr','n'],D:['D','d'],TO:['TO','to'],LP:['LP','lp'],P:['PATN1','patn1']};
@@ -93,7 +98,7 @@ function kans(g1,g2,wens){
 function past(gen,vak){return Object.keys(vak).every(function(g){return gen[g].every(function(n){return vak[g].indexOf(n)>=0})})}
 function hoofd(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 function naam(k,d,p){return hoofd((d?'wildkleur ':'')+k+(p?' '+p:''))}
-function onzeker(k,d,p){return (/^pintaloosa/.test(p)&&p!=='pintaloosa (fewspot)')||p==='sneeuwdeken'||k==='perlino'||k==='smoky cream'||(d&&['bruin','zwart','vos','palomino'].indexOf(k)<0)}
+function onzeker(k,d,p){return (/^pintaloosa/.test(p)&&p!=='pintaloosa (fewspot)'&&p!=='pintaloosa (schabrakbont met stippen)')||p==='sneeuwdeken'||k==='perlino'||k==='smoky cream'||(d&&['bruin','zwart','vos','palomino'].indexOf(k)<0)}
 function uiterlijk(gen){
  var k=Object.keys(KLEUR).filter(function(x){return past(gen,KLEUR[x])})[0];
  var p=Object.keys(PATROON).filter(function(x){return past(gen,PATROON[x])})[0];
@@ -152,14 +157,24 @@ function veulens(a,b){
   if(r.hi>0)l.push({k:k,d:d,p:p,naam:naam(k,d,p),onz:onzeker(k,d,p),lo:r.lo,hi:r.hi})}});
  return l.sort(function(x,y){return(y.lo+y.hi)-(x.lo+x.hi)});
 }
-var TOP=[
-['Truffeltje','merrie','E/E A/a PATN1/patn1',1],['Sweet n petit','merrie','E/E A/a Cr/n'],['Dopewrt.','merrie','e/e A/a'],['Îsabellâ','merrie','e/e A/a D/d'],
-['Aphrodite','merrie','E/e a/a D/d PATN1/PATN1'],['Toytastic Galaxy','merrie','E/e a/a D/D LP/lp'],['Kleine kruimel','merrie','E/E a/a'],['Pippin','merrie','E/E A/A'],['Mini Blue Ivory','merrie','e/e A/a Cr/Cr'],
-['Black Jack','hengst','E/e a/a'],['Curses and Oaths','hengst','E/e A/a TO/to'],['Little Legend','hengst','E/e A/a Cr/n PATN1/patn1'],['Little Cutie Pie','hengst','E/E a/a LP/lp PATN1/patn1'],
-['Brownie','hengst','E/e A/a'],['Fanity','hengst','E/E a/a'],['Baby Jesus','hengst','e/e A/a PATN1/PATN1'],['Guus','hengst','E/e A/a D/d TO/to'],
-['Little Legacy','merrie','e/e A/A PATN1/patn1'],['Little Luck','merrie','E/E a/a Cr/n LP/lp PATN1/patn1'],['Noëlle','merrie','e/e A/A Cr/n'],['Daughter of Chaos','merrie','E/E a/a TO/to PATN1/patn1'],['Toytastic Red Velvet','merrie','e/e A/a D/d'],
-['Veulen v stal DBB','merrie','e/e A/A Cr/n D/d',1],['Nordic Veulen','merrie','E/e a/a TO/to LP/LP PATN1/patn1']
-].map(function(t,i){return{id:'top'+i,naam:t[0],geslacht:t[1],gen:lees(t[2]).gen,veulen:!!t[3],top:true}});
+/* pagina Merrie dekken */
+function dekNaam(s){return s.replace(/\s+/g,' ').replace(/([a-zà-ÿ0-9])([A-Z])/,'$1 $2').trim()}
+function leesDek(t){
+ var p=[],re=/Falabella/g,m,r=[];while((m=re.exec(t)))p.push(m.index);
+ p.forEach(function(i,n){
+  var voor=t.slice(n?p[n-1]+9:0,i).split(/[\t\n]/).map(function(x){return x.trim()}).filter(Boolean),ruw=voor[voor.length-1];
+  var b=t.slice(i+9,n+1<p.length?p[n+1]:undefined),sdg=b.search(/S\d+(?:[.,]\d+)?\s+D\d/);
+  if(!ruw||sdg<0||sdg>220)return;
+  var kop=b.slice(0,sdg),c=kop.match(/[Ee]\/[Ee]\s+[Aa]\/[Aa](?:\s+[A-Za-z0-9]+\/[A-Za-z0-9]+)*/),kl=(c?kop.slice(0,c.index):kop).replace(/onbekend/i,'').replace(/\s+/g,' ').trim();
+  var g=c?lees(c[0]):lees('Vachtkleur '+kl);if(!g.gen)return;
+  var na=b.slice(sdg),s=(na.match(/\(([\d.,]+)\)/)||[])[1],coi=na.match(/(\d+[.,]\d+)\s*%/);if(!coi)return;
+  var rest=na.slice(coi.index+coi[0].length),g1=rest.match(/Ħ\s*([\d.]+)|gratis/i),d=(g1?rest.slice(0,g1.index):rest.split('\n')[0]).trim(),v=d.split(/[\t\n]+/).map(function(x){return x.trim()}).filter(Boolean);
+  if(v.length<2){var q=d.match(/^(.*\S)\s+(\S+)$/);v=q?[q[1],q[2]]:[d,'']}
+  r.push({id:'dek:'+ruw+'|'+v[0],naam:dekNaam(ruw),geslacht:'hengst',gen:g.gen,getest:!!c,kleur:kl,sdg:s||null,coi:parseFloat(coi[1].replace(',','.')),eig:v[0],status:v[1],geld:g1?(g1[1]?+g1[1].replace(/\./g,''):0):null,dek:true});
+ });
+ var u={};r=r.filter(function(h){if(u[h.id])return false;return u[h.id]=true});
+ var a=t.match(/\((\d+) gevonden\)/);return{lijst:r,gezegd:a?+a[1]:null};
+}
 var CODES=[
 ['E',['Basis bruin of zwart. Geeft altijd E door, dus nooit een vos als veulen.','Basis bruin of zwart. Draagt vos verborgen.','Basis vos.']],
 ['A',['Basis bruin. Geeft altijd A door.','Basis bruin. Draagt zwart verborgen.','Basis zwart.'],'Bij een vos (e/e) zie je Agouti niet, maar hij geeft het wel door.'],
@@ -201,9 +216,18 @@ function el(t,a){var e=document.createElement(t),k;for(k in a||{}){if(k==='text'
 function haal(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v===null?d:v}catch(e){return d}}
 function zet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 var mijn=(function(){var v=haal('kh-paarden',[]);return Array.isArray(v)?v.filter(function(p){return p&&p.id&&p.naam&&p.gen&&GENEN.every(function(g){return Array.isArray(p.gen[g])&&p.gen[g].length})}):[]})();
-var metTop=haal('kh-top',true);
-function topnu(){return metTop?TOP.filter(function(t){return!mijn.some(function(m){return m.geslacht===t.geslacht&&(' '+m.naam+' ').toLowerCase().indexOf(' '+t.naam.toLowerCase()+' ')>=0&&GENEN.every(function(g){return String(m.gen[g])===String(t.gen[g])})})}):[]}
-function alle(){return mijn.concat(topnu())}
+var dek=(function(){var v=haal('kh-dek',null);return v&&Array.isArray(v.lijst)?v:null})();
+function dekLijst(){return dek?dek.lijst:[]}
+function alle(){return mijn.concat(dekLijst())}
+function geld(n){return n===null||n===undefined?'dekgeld onbekend':n===0?'gratis':'Ħ '+n.toLocaleString('nl-NL')}
+function dekSub(p){return[p.eig,geld(p.geld)].concat(p.coi?['COI '+p.coi.toLocaleString('nl-NL')+'%']:[],p.status&&p.status!=='Openbaar'?[p.status]:[]).filter(Boolean).join(' · ')}
+function bewaarDek(t){
+ var r=leesDek(t);if(!r.lijst.length)return'Ik vind hier geen Falabella-hengsten in. Kopieer de hele pagina Merrie dekken.';
+ dek={datum:new Date().toLocaleString('nl-NL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}),lijst:r.lijst};
+ var ok=zet('kh-dek',dek),n=r.lijst.length,s=n+(n===1?' hengst':' hengsten')+' gevonden'+(ok?' en bewaard.':'. Bewaren lukt niet op dit apparaat, dus ze blijven staan tot je de pagina sluit.');
+ if(r.gezegd&&r.gezegd>n)s+=' De pagina noemt er '+r.gezegd+'. Andere rassen sla ik over. Mis je een Falabella? Scroll in het spel eerst helemaal naar beneden en kopieer opnieuw.';
+ ververs();return s;
+}
 function pct(x){var p=x*100,r=p<1?Math.round(p*100)/100:Math.round(p*10)/10;return r.toLocaleString('nl-NL')+'%'}
 function pr(o){return Math.abs(o.hi-o.lo)<1e-9?pct(o.lo):pct(o.lo).slice(0,-1)+' tot '+pct(o.hi)}
 var TINT={bruin:['#8A4B22','#B98352'],zwart:['#3E3836','#7D7977'],vos:['#A8542B','#CB8860'],valk:['#C7A264','#D6BE92'],palomino:['#E0B968','#E8CF9A'],perlino:['#F1E4CB','#EDE0C6'],cremello:['#F6EBD5','#F1E6CF'],'smoky cream':['#EADFD0','#E4D9CA']};
@@ -232,7 +256,9 @@ function kiezer(vak,o){
   else{var p=alle().filter(function(x){return x.id===sel.value})[0];if(p)zetIn(p)}
  }}});
  var plak=el('textarea',{id:id+'-plak',rows:2,placeholder:'E/E A/a PATN1/patn1',autocapitalize:'off',autocomplete:'off',spellcheck:'false',on:{input:function(){
-  meld.textContent='';if(!plak.value.trim())return;var r=lees(plak.value);
+  if(!plak.value.trim())return;meld.textContent='';
+  if(/Beschikbare hengsten/i.test(plak.value)||leesDek(plak.value).lijst.length>1){var z=bewaarDek(plak.value);plak.value='';meld.textContent=z;return}
+  var r=lees(plak.value);
   if(r.fout){meld.textContent=r.fout;return}
   s.id='nieuw';s.gen=r.gen;s.veulen=r.veulen;if(r.naam)s.naam=r.naam;if(r.geslacht)s.geslacht=r.geslacht;
   meld.textContent=(r.getest?'Gelukt, de genen staan goed.':'Geen gentest gevonden. Ik heb ingevuld wat je aan de vachtkleur kunt zien.')+(o.geslacht&&r.geslacht&&r.geslacht!==o.geslacht?' Let op: dit is een '+r.geslacht+', hier hoort een '+o.geslacht+'.':'');
@@ -258,8 +284,8 @@ function kiezer(vak,o){
  vak.append(el('label',{for:id+'-kies',text:o.titel}),sel,form);
  function zetIn(p){s=JSON.parse(JSON.stringify(p));plak.value='';meld.textContent='';bm.textContent='';det.open=p.id==='nieuw';teken()}
  function opties(){sel.textContent='';sel.append(el('option',{value:'nieuw',text:'Nieuw paard invullen'}));
-  if(o.koppel)sel.append(el('option',{value:'koppel',text:'Zoek het beste koppel uit de lijst'}));
-  [['Mijn paarden',mijn],['Paardenlijst 26 december',topnu()]].forEach(function(q){var l=q[1].filter(function(p){return!o.geslacht||p.geslacht===o.geslacht});if(!l.length)return;
+  if(o.koppel)sel.append(el('option',{value:'koppel',text:'Zoek het beste koppel'}));
+  [['Mijn paarden',mijn],['Ter dekking',dekLijst()]].forEach(function(q){var l=q[1].filter(function(p){return!o.geslacht||p.geslacht===o.geslacht});if(!l.length)return;
    var g=el('optgroup',{label:q[0]});l.forEach(function(p){g.append(el('option',{value:p.id,text:p.naam+' ('+p.geslacht+')'}))});sel.append(g)});
   if(s.id!=='nieuw'&&s.id!=='koppel'&&!alle().some(function(p){return p.id===s.id}))s.id='nieuw';sel.value=s.id}
  function teken(){
@@ -276,7 +302,7 @@ function kiezer(vak,o){
  var api={get s(){return s},zetIn:zetIn,opties:opties};kiezers.push(api);opties();return{api:api,teken:teken};
 }
 function ververs(){kiezers.forEach(function(k){k.opties()});lijst();zoek();samen()}
-function kaart(st,titel,sub,k,extra){return el('div',{class:'kaart'},el('div',{class:'rij'},st,el('div',{class:'midden'},el('strong',{text:titel}),el('div',{class:'klein',text:sub})),el('div',{class:'pct',text:pr(k)})),el('div',{class:'balk'},el('i',{style:'width:'+k.hi*100+'%;opacity:.4'}),el('i',{style:'width:'+k.lo*100+'%'})),extra)}
+function kaart(st,titel,sub,k,extra,extra2){return el('div',{class:'kaart'},el('div',{class:'rij'},st,el('div',{class:'midden'},el('strong',{text:titel}),el('div',{class:'klein',text:sub})),el('div',{class:'pct',text:pr(k)})),el('div',{class:'balk'},el('i',{style:'width:'+k.hi*100+'%;opacity:.4'}),el('i',{style:'width:'+k.lo*100+'%'})),extra,extra2)}
 function genTekst(p){return GENEN.filter(function(g){return p[g]}).map(function(g){return lab(g,p[g][0])}).join('  ')}
 var A,B,C;
 function partnerUit(p){ // genen zonder wens zijn vrij
@@ -288,28 +314,42 @@ function partnerUit(p){ // genen zonder wens zijn vrij
  return d.length?'Ziet eruit als: '+d.join(', '):'';
 }
 function zoek(){
- if(!A)return;var uit=$('uit');uit.textContent='';var s=A.api.s,w=maakWens($('w-pat').value,$('w-kleur').value,$('w-dun').value);
- if(!Object.keys(w).length){uit.append(el('p',{class:'info',text:'Kies hierboven wat voor veulen je wilt.'}));return}
+ if(!A)return;var u1=$('uit'),u2=$('uit-lijst'),u3=$('uit-ideaal'),f=$('filter');[u1,u2,u3].forEach(function(x){x.textContent=''});f.hidden=true;
+ var s=A.api.s,w=maakWens($('w-pat').value,$('w-kleur').value,$('w-dun').value),max=parseInt($('f-max').value.replace(/\D/g,''),10),opPrijs=$('f-sort').value==='prijs';
+ function info(x,t){x.append(el('p',{class:'info',text:t}))}
+ function naarDek(x,t){info(x,t);x.append(el('button',{type:'button',class:'knop',text:'Merrie dekken plakken',on:{click:function(){tab('paarden');$('dek-plak').focus()}}}))}
+ function prijs(p){return p.dek?(p.geld===null?Infinity:p.geld):0}
+ function mag(p){return!(max>=0)||prijs(p)<=max}
+ function volg(k1,p1,k2,p2){var a=(k2.lo+k2.hi)-(k1.lo+k1.hi),b=prijs(p1)===prijs(p2)?0:prijs(p1)-prijs(p2);return opPrijs?b||a:(Math.abs(a)>1e-9?a:b)}
+ if(!Object.keys(w).length){info(u1,'Kies hierboven wat voor veulen je wilt.');return}
  if(s.id==='koppel'){
-  var l=alle(),ps=[];l.filter(function(p){return p.geslacht==='merrie'}).forEach(function(m){l.filter(function(p){return p.geslacht==='hengst'}).forEach(function(h){var k=kans(m.gen,h.gen,w);if(k.hi>0)ps.push({m:m,h:h,k:k})})});
-  ps.sort(function(a,b){return(b.k.lo+b.k.hi)-(a.k.lo+a.k.hi)});uit.append(el('h2',{text:'Beste koppels'}));
-  if(!ps.length)uit.append(el('p',{class:'info',text:'Geen enkel koppel uit de lijst kan dit in één keer geven.'}));
-  ps.slice(0,8).forEach(function(q){var st=el('div',{class:'duo'},staalVan(q.m.gen),staalVan(q.h.gen));uit.append(kaart(st,q.m.naam+' × '+q.h.naam,[q.m,q.h].filter(function(x){return x.veulen}).map(function(x){return x.naam+' is nog een veulen'}).join(', ')||'merrie × hengst',q.k,el('button',{type:'button',class:'link',text:'Bekijk alle mogelijke veulens',on:{click:function(){B.api.zetIn(q.m);C.api.zetIn(q.h);tab('samen')}}})))});return}
+  var ms=mijn.filter(function(p){return p.geslacht==='merrie'}),hs=alle().filter(function(p){return p.geslacht==='hengst'}),ps=[];
+  u1.append(el('h2',{text:'Beste koppels'}));
+  if(!ms.length){info(u1,'Bewaar eerst een eigen merrie. Dat doe je door hierboven Nieuw paard invullen te kiezen.');return}
+  if(!hs.length){naarDek(u1,'Er staan nog geen hengsten in de app.');return}
+  f.hidden=!dek;
+  ms.forEach(function(m){hs.filter(mag).forEach(function(h){var k=kans(m.gen,h.gen,w);if(k.hi>0)ps.push({m:m,h:h,k:k})})});
+  ps.sort(function(a,b){return volg(a.k,a.h,b.k,b.h)});
+  if(!ps.length)info(u2,max>=0?'Geen enkel koppel binnen dit dekgeld kan dit in één keer geven.':'Geen enkel koppel kan dit in één keer geven.');
+  ps.slice(0,10).forEach(function(q){u2.append(kaart(el('div',{class:'duo'},staalVan(q.m.gen),staalVan(q.h.gen)),q.m.naam+' × '+q.h.naam,(q.h.dek?dekSub(q.h):'eigen hengst')+(q.m.veulen||q.h.veulen?' · nog een veulen':''),q.k,el('button',{type:'button',class:'link',text:'Bekijk alle mogelijke veulens',on:{click:function(){B.api.zetIn(q.m);C.api.zetIn(q.h);tab('samen')}}})))});return}
  var ander=s.geslacht==='merrie'?'hengst':s.geslacht==='hengst'?'merrie':null,bl=blok(s.gen,w);
- if(GENEN.every(function(g){return s.gen[g].length===3})){uit.append(el('p',{class:'info',text:'Vul eerst je paard in. Dan zie je hier welke partner past.'}));return}
+ if(GENEN.every(function(g){return s.gen[g].length===3})){info(u1,'Vul eerst je paard in. Dan zie je hier welke partner past.');return}
  if(bl.length){
-  uit.append(el('h2',{text:'Dit lukt in twee stappen'}),el('p',{class:'info',text:'In één keer kan het niet, door '+bl.map(function(g){return NAAM[g]+' '+labs(g,s.gen[g])}).join(' en ')+' bij je eigen paard.'}));
+  u1.append(el('h2',{text:'Dit lukt in twee stappen'}));info(u1,'In één keer kan het niet, door '+bl.map(function(g){return NAAM[g]+' '+labs(g,s.gen[g])}).join(' en ')+' bij je eigen paard.');
   var p=plan(s.gen,w),on=Object.keys(w).some(function(g){return s.gen[g].length>1});
-  uit.append(el('div',{class:'kaart'},el('strong',{text:'Stap 1'}),el('p',{text:'Kruis je paard met een '+(ander||'partner')+' met '+genTekst(p.y1)+'.'}),el('p',{text:'Houd een veulen met '+genTekst(p.f)+'. Kans per veulen: '+(on?'ongeveer ':'')+pct(p.k1)+'. Een gentest laat zien of het gelukt is.'})),
+  u1.append(el('div',{class:'kaart'},el('strong',{text:'Stap 1'}),el('p',{text:'Kruis je paard met een '+(ander||'partner')+' met '+genTekst(p.y1)+'.'}),el('p',{text:'Houd een veulen met '+genTekst(p.f)+'. Kans per veulen: '+(on?'ongeveer ':'')+pct(p.k1)+'. Een gentest laat zien of het gelukt is.'})),
    el('div',{class:'kaart'},el('strong',{text:'Stap 2'}),el('p',{text:'Kruis dat veulen, als het volwassen is, met een ander paard met '+genTekst(p.y2)+'.'}),el('p',{text:'Kans op je wens per veulen: '+pct(p.k2)+'.'})));return}
- var ki=alle().filter(function(p){return p.id!==s.id&&(!ander||p.geslacht===ander)}).map(function(p){return{p:p,k:kans(s.gen,p.gen,w)}}).filter(function(q){return q.k.hi>0}).sort(function(a,b){return(b.k.lo+b.k.hi)-(a.k.lo+a.k.hi)});
- uit.append(el('h2',{text:ander?'Zoek een '+ander:'Zoek deze partner'}));
- if(!ander)uit.append(el('p',{class:'info',text:'Kies merrie of hengst bij je paard, dan zie je alleen partners die kunnen.'}));
- uit.append(el('h3',{text:'De ideale genen'}));
- ideaal(s.gen,w).slice(0,3).forEach(function(o){var g=leeg();for(var k in o.p)g[k]=o.p[k];uit.append(kaart(staalVan(g),genTekst(o.p),partnerUit(o.p),o))});
- uit.append(el('h3',{text:'Uit de lijst'}));
- if(!ki.length)uit.append(el('p',{class:'info',text:'Geen paard uit de lijst kan dit met jouw paard geven.'}));
- ki.slice(0,5).forEach(function(q){uit.append(kaart(staalVan(q.p.gen),q.p.naam,(q.p.veulen?'Nog een veulen. ':'')+kort(q.p.gen),q.k))});
+ if(!ander)info(u1,'Kies merrie of hengst bij je paard, dan zie je alleen partners die kunnen.');
+ var over=alle().filter(function(p){return p.id!==s.id&&(!ander||p.geslacht===ander)}),kan=over.map(function(p){return{p:p,k:kans(s.gen,p.gen,w)}}).filter(function(q){return q.k.hi>0}),ki=kan.filter(function(q){return mag(q.p)}).sort(function(a,b){return volg(a.k,a.p,b.k,b.p)});
+ u1.append(el('h2',{text:ander==='merrie'?'Jouw merries':'Hengsten die kunnen'}));
+ if(!over.length){if(ander==='merrie')info(u1,'Je hebt nog geen eigen merrie bewaard.');else naarDek(u1,'Plak de pagina Merrie dekken, dan zie je welke hengsten passen, met dekgeld.')}
+ else{f.hidden=ander==='merrie'||!dek;
+  if(!f.hidden)info(u1,'Hengstenlijst van '+dek.datum+'.');
+  if(!ki.length)info(u2,kan.length?'Binnen dit dekgeld kan niemand het. Zonder maximum '+(kan.length===1?'is er één.':'zijn het er '+kan.length+'.'):'Geen paard uit je lijst kan dit met jouw paard geven.');
+  ki.slice(0,10).forEach(function(q){u2.append(kaart(staalVan(q.p.gen),q.p.naam,(q.p.dek?dekSub(q.p):'eigen paard'+(q.p.veulen?', nog een veulen':'')),q.k,el('div',{class:'klein code2',text:kort(q.p.gen)}),el('button',{type:'button',class:'link',text:'Bekijk alle mogelijke veulens',on:{click:function(){if(q.p.geslacht==='hengst'){B.api.zetIn(s);C.api.zetIn(q.p)}else{B.api.zetIn(q.p);C.api.zetIn(s)}tab('samen')}}})))});
+  if(ki.length>10)info(u2,'En nog '+(ki.length-10)+' met een lagere plek in de lijst.')}
+ u3.append(el('h2',{text:'De ideale genen'}));info(u3,'Hier kun je zelf op zoeken als je lijst niets oplevert.');
+ ideaal(s.gen,w).slice(0,3).forEach(function(o){var g=leeg();for(var k in o.p)g[k]=o.p[k];u3.append(kaart(staalVan(g),genTekst(o.p),partnerUit(o.p),o))});
 }
 var meer=false;
 function samen(){
@@ -330,13 +370,15 @@ function samen(){
 }
 var wis=null;
 function lijst(){
- var u=$('lijst');u.textContent='';$('top').checked=metTop;
- function rij(p){var r=el('div',{class:'kaart'},el('div',{class:'rij'},staalVan(p.gen),el('div',{class:'midden'},el('strong',{text:p.naam}),el('div',{class:'klein',text:hoofd(p.geslacht)+(p.veulen?', nog een veulen':'')+' · '+(uiterlijk(p.gen).naam||'kleur deels onbekend')}),el('div',{class:'klein',text:kort(p.gen)}))));
-  var k=el('div',{class:'acties'},el('button',{type:'button',class:'link',text:p.top?'Zoek partner':'Zoek partner of wijzig',on:{click:function(){A.api.zetIn(p);tab('zoek')}}}));
-  if(!p.top)k.append(el('button',{type:'button',class:'link rood',text:wis===p.id?'Zeker weten? Tik nog eens':'Verwijder',on:{click:function(){if(wis!==p.id){wis=p.id;lijst();return}wis=null;mijn=mijn.filter(function(x){return x.id!==p.id});zet('kh-paarden',mijn);ververs()}}}));
-  r.append(k);return r}
- u.append(el('h2',{text:'Mijn paarden'}));if(!mijn.length)u.append(el('p',{class:'info',text:'Nog leeg. Vul een paard in bij Zoek partner en tik op Bewaar.'}));mijn.forEach(function(p){u.append(rij(p))});
- if(metTop){u.append(el('h2',{text:'Paardenlijst van 26 december 2026'}));topnu().forEach(function(p){u.append(rij(p))})}
+ var u=$('lijst'),v=$('dek-lijst');u.textContent='';v.textContent='';
+ function zoekknop(p){return el('button',{type:'button',class:'link',text:p.dek?'Zoek partner':'Zoek partner of wijzig',on:{click:function(){A.api.zetIn(p);tab('zoek')}}})}
+ function rij(p){return el('div',{class:'rij'},staalVan(p.gen),el('div',{class:'midden'},el('strong',{text:p.naam}),el('div',{class:'klein',text:p.dek?p.kleur:hoofd(p.geslacht)+(p.veulen?', nog een veulen':'')+' · '+(uiterlijk(p.gen).naam||'kleur deels onbekend')}),el('div',{class:'klein',text:kort(p.gen)}),p.dek?el('div',{class:'klein',text:dekSub(p)}):null))}
+ if(!mijn.length)u.append(el('p',{class:'info',text:'Nog leeg. Vul een paard in bij Zoek partner en tik op Bewaar.'}));
+ mijn.forEach(function(p){u.append(el('div',{class:'kaart'},rij(p),el('div',{class:'acties'},zoekknop(p),el('button',{type:'button',class:'link rood',text:wis===p.id?'Zeker weten? Tik nog eens':'Verwijder',on:{click:function(){if(wis!==p.id){wis=p.id;lijst();return}wis=null;mijn=mijn.filter(function(x){return x.id!==p.id});zet('kh-paarden',mijn);ververs()}}}))))});
+ if(!dek){v.append(el('p',{class:'info',text:'Nog geen hengsten geplakt.'}));return}
+ v.append(el('p',{class:'info',text:dek.lijst.length+(dek.lijst.length===1?' hengst':' hengsten')+', geplakt op '+dek.datum+'. Plak je opnieuw, dan vervangt de nieuwe lijst deze.'}));
+ var d=el('details',{},el('summary',{text:'Bekijk de hengsten'}));dek.lijst.forEach(function(p){d.append(el('div',{class:'kaart'},rij(p)))});
+ v.append(d,el('button',{type:'button',class:'link rood',text:'Wis de hengstenlijst',on:{click:function(){dek=null;zet('kh-dek',null);$('dek-meld').textContent='';ververs()}}}));
 }
 function tab(n){['zoek','samen','paarden','uitleg'].forEach(function(t){$('t-'+t).hidden=t!==n;$('k-'+t).setAttribute('aria-current',t===n?'page':'false')});window.scrollTo(0,0)}
 function thema(n){document.documentElement.setAttribute('data-thema',n?'nacht':'dag');$('thema').textContent=n?'Dag':'Nacht'}
@@ -345,7 +387,10 @@ function thema(n){document.documentElement.setAttribute('data-thema',n?'nacht':'
  ['zoek','samen','paarden','uitleg'].forEach(function(t){$('k-'+t).onclick=function(){tab(t)}});
  A=kiezer($('p-eigen'),{titel:'Mijn paard',koppel:true,wissel:zoek});B=kiezer($('p-merrie'),{titel:'Merrie',geslacht:'merrie',wissel:samen});C=kiezer($('p-hengst'),{titel:'Hengst',geslacht:'hengst',wissel:samen});
  A.teken();B.teken();C.teken();['w-pat','w-kleur','w-dun'].forEach(function(i){$(i).addEventListener('change',zoek)});
- $('top').addEventListener('change',function(){metTop=$('top').checked;zet('kh-top',metTop);ververs()});lijst();tab('zoek');
+ ['f-max','f-sort'].forEach(function(i){$(i).addEventListener('input',function(){zet('kh-filter',{max:$('f-max').value,sort:$('f-sort').value});zoek()})});
+ var ff=haal('kh-filter',null);if(ff){$('f-max').value=ff.max||'';$('f-sort').value=ff.sort==='prijs'?'prijs':'kans';zoek()}
+ $('dek-plak').addEventListener('input',function(){var v=$('dek-plak').value;if(!v.trim())return;var had=dek;var s=bewaarDek(v);$('dek-meld').textContent=s;if(dek!==had)$('dek-plak').value=''});
+ lijst();tab('zoek');
 })();
 (function(){
  function cel(k,d,p,t){return el('td',{},el('div',{class:'cel'},staal(k,d,p),el('span',{text:t})))}
